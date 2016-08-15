@@ -20,6 +20,8 @@ The Script object can be serialized via the `ToBinary` method. To load it from a
 var script_from_binary = Script.FromBinary(@"path/to/script.bin")
 ```
 
+See [[Script serialization]] for further information.
+
 #Embedding the logic
 Any condition or reference in the Script must be bound to an appropriate delegate function before the Script can be run at all. The aliases are collected in two dictionaries, which are checked when compiling the Script, so that typos result in exceptions as soon as the Script goes through validation.
 
