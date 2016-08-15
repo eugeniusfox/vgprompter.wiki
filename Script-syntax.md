@@ -26,7 +26,7 @@ label intermission:
     her "As soon as I'm done talking, you'll get back to the block that had the audacity to call me."
 
 label no_way_back:
-    me ""
+    me "So here we are..."
     return
     me "Wait! I forgot to say... too late."
 ```
