@@ -1,6 +1,6 @@
 The Script object can either be iterated over manually, to allow for the maximum degree of customization, or by feeding it two functions to handle dialogue lines and menus respectively (a third optional function allows to handle references).
 
-The Script object or a given label block can also be iterated over via coroutines; since this is the way to go in Unity3D, my focus is currently on such methods. See the Unity3D-specific documentation (coming soon!).
+The Script object or a given `label` block can also be iterated over via coroutines; since this is the way to go in Unity3D, my focus is currently on such methods. See the [[Unity3D-specific documentation|Unity3D integration]].
 
 #Script Run methods
 `OnMenu` must return an integer (representing the index of the choice to be selected). If no `OnReference` delegate is provided, the action bound to the reference still gets executed.
