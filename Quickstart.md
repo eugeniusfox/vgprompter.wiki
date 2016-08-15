@@ -19,7 +19,7 @@ label the_end:
     me "That's all folks!"
 ```
 
-See Script syntax for an overview of the syntax.
+See [[Script syntax]] for an overview of the syntax.
 
 Then, load and run the script:
 
@@ -53,7 +53,7 @@ script.RunFromBeginning(
     OnLine: line => Console.WriteLine(line.ToString()));
 ```
 
-See Running the script for further information.
+See [[Running the script]] for further information.
 
 In Unity3D, you'd start a coroutine instead:
 
@@ -61,4 +61,4 @@ In Unity3D, you'd start a coroutine instead:
 StartCoroutine(script.GetCurrentEnumerator(OnLine, SelectChoice, OnChoiceSelected, OnReturn));
 ```
 
-See Unity3D integration for further information.
+See [[Unity3D integration]] for further information.
