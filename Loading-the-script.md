@@ -9,8 +9,9 @@ var script_from_dir = Script.FromSource(@"path/to/scripts", recursive: true);
 ```
 
 The `FromSource` method has an optional `ignore_unsupported_renpy` argument (defaulting to `false`) that forces the parser to ignore unsupported Ren'Py statements instead of throwing an error; this is meant to ease the porting of the script from Ren'Py, but it has some limitations; e.g., it would fail in case of:
-- Ren'Py statements split on multiple lines;
+- Ren'Py statements split over multiple lines;
 - conditions that are not simple references to a variable.
+
 Compatibility with Ren'Py is not really the goal, anyway.
 
 #From binary
