@@ -1,4 +1,4 @@
-The script can be loaded both from source and a binary serialization; before it can be run it must be initialized by providing the delegate methods referenced in the source and calling the `Prime` method.
+The script can be loaded both from source and a binary serialization; before it can be run it must be initialized by providing the delegate methods referenced in the source and then calling the `Prime` method.
 
 #From source
 The script can be loaded either from a single .rpy files or a folder containing .rpy files (the search can be recursive).
