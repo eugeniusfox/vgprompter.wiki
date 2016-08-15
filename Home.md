@@ -1,6 +1,6 @@
 Welcome to the vgprompter wiki!
 
-- Quickstart
-- Script syntax
-- Running the script
-- Integration with Unity3D
+- [[Quickstart]]
+- [[Script syntax]]
+- [[Running the script]]
+- [[Unity3D integration]]
