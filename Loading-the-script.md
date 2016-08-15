@@ -16,4 +16,4 @@ script.SetDelegates(conditions, actions);
 script.Prime();
 ```
 
-The Script object exposes the dictionaries as the `Conditions` and `Actions` public properties, respectively.
+The Script object exposes the dictionaries via the `Conditions` and `Actions` public properties.
