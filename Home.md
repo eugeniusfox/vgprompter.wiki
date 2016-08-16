@@ -7,4 +7,5 @@ Table of contents:
 - [[Script syntax]]
 - [[Loading the script]]
 - [[Running the script]]
+- [[Script serialization]]
 - [[Unity3D integration]]
