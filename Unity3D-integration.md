@@ -63,7 +63,7 @@ public class ScriptManager : MonoBehaviour {
         yield return null;
     }
 
-    IEnumerator OnChoiceSelected(Script.MenuWrapper menu, Script.ChoiceWrapper choice) {
+    IEnumerator OnChoiceSelected(Script.Menu menu, Script.Choice choice) {
 
         // Show the choice text after the choice has been selected
 
@@ -71,7 +71,7 @@ public class ScriptManager : MonoBehaviour {
         yield return new WaitForSecondsRealtime(2f);
     }
 
-    IEnumerator<int?> SelectChoice(Script.MenuWrapper menu) {
+    IEnumerator<int?> SelectChoice(Script.Menu menu) {
 
         // Show the menu and return the choice index once selected
 
@@ -88,12 +88,11 @@ public class ScriptManager : MonoBehaviour {
         yield return menu.TrueChoices[n].Index;
     }
 
-    IEnumerator OnLine(Script.LineWrapper line) {
+    IEnumerator OnLine(Script.DialogueLine line) {
 
         // Show the dialogue line
 
-        var dline = line as Script.LineWrapper;
-        textbox.text = dline.Text;
+        textbox.text = line.Text;
         yield return new WaitForSecondsRealtime(LineDelay);
     }
 }
