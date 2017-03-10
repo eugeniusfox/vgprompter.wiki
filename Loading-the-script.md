@@ -15,11 +15,7 @@ The `FromSource` method has an optional `ignore_unsupported_renpy` argument (def
 Compatibility with Ren'Py is not really the goal, anyway.
 
 #From binary
-The Script object can be serialized via the `ToBinary` method. To load it from a file containing the binary serialization of the object:
 
-```csharp
-var script_from_binary = Script.FromBinary(@"path/to/script.bin")
-```
 
 See [[Script serialization]] for further information.
 
