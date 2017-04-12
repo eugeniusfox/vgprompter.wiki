@@ -1,6 +1,6 @@
 The script can be loaded both from source and a binary serialization; before it can be run it must be initialized by providing the delegate methods referenced in the source and then calling the `Prime` method.
 
-#From source
+# From source
 The script can be loaded either from a single .rpy files or a folder containing .rpy files (the search can be recursive).
 
 ```csharp
@@ -14,12 +14,10 @@ The `FromSource` method has an optional `ignore_unsupported_renpy` argument (def
 
 Compatibility with Ren'Py is not really the goal, anyway.
 
-#From binary
-
-
+# From binary
 See [[Script serialization]] for further information.
 
-#Embedding the logic
+# Embedding the logic
 Any condition or reference in the Script must be bound to an appropriate delegate function before the Script can be run at all. The aliases are collected in two dictionaries, which are checked when compiling the Script, so that typos result in exceptions as soon as the Script goes through validation.
 
 You are free to feed the Script your logic as separate dictionaries linking aliases to `Action` and `Func<bool>` functions respectively.
