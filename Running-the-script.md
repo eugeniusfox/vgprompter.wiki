@@ -2,7 +2,7 @@ The Script object can either be iterated over manually, to allow for the maximum
 
 The Script object or a given `label` block can also be iterated over via coroutines; since this is the way to go in Unity3D, my focus is currently on such methods. See the [[Unity3D-specific documentation|Unity3D integration]].
 
-#Script Run methods
+# Script Run methods
 `OnMenu` must return an integer (representing the index of the choice to be selected). If no `OnReference` delegate is provided, the action bound to the reference still gets executed.
 
 ```csharp
@@ -16,7 +16,7 @@ The `RunFromCurrentLine` method allows to start from the last saved state.
 
 The optional argument `Take` allows to limit the number of lines to be executed *a priori*. It's there for testing purposes.
 
-#Script as enumerable
+# Script as enumerable
 If you insist on micromanaging... Keep in mind that if a Menu line is encountered, the CurrentChoiceIndex property must be set to a valid index before the following iteration.
 
 ```csharp
