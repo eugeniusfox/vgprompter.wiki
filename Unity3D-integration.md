@@ -1,6 +1,6 @@
 *What follows is the full tutorial included in the Unity3D plugin package.*
 
-#VGPrompter
+# VGPrompter
 
 VGPrompter takes a script and feeds dialogue lines to game characters and interactive menus to the player.
 
@@ -13,11 +13,11 @@ VGPrompter is a C# library which parses an extended subset of [Ren'Py](https://w
 The source code for this plugin is [available on GitHub](https://github.com/eugeniusfox/vgprompter).
 Full documentation is available [here](https://github.com/eugeniusfox/vgprompter/wiki).
 
-#Quickstart
+# Quickstart
 
 We'll go through the demo project included with the plugin (or a slightly simplified version thereof). It's a really, really simple visual novel in which the player is asked to change the color of a spinning cube via an interactive menu.
 
-##Writing the script
+## Writing the script
 
 If you're familiar with the Ren'Py script syntax, this will require no other explanation than "it's the same only without Python expression evaluation" ([with a few caveats](https://github.com/eugeniusfox/vgprompter/wiki/Script-syntax)).
 
@@ -73,7 +73,7 @@ The syntax is more thoroughly discussed [here](https://github.com/eugeniusfox/vg
 
 **Script files must have the *rpy* extension.**
 
-##Using the script
+## Using the script
 
 Now that the script is complete, we must turn to a behaviour script to load it in Unity3D:
 
@@ -112,7 +112,7 @@ public class ScriptManager : MonoBehaviour {
 }
 ```
 
-###Loading
+### Loading
 
 First, you need to provide a path to the folder containing your .rpy script files (or to a single .rpy file; the `FromSource` method accepts either).
 
@@ -123,11 +123,11 @@ script = Script.FromSource(script_path);
 
 The Script object now stored in the 'script' variable can be serialized to a binary file and reloaded from there; for further information, see the documentation [here](https://github.com/eugeniusfox/vgprompter/wiki/Loading-the-script) and [here](https://github.com/eugeniusfox/vgprompter/wiki/Script-serialization).
 
-###Initialization
+### Initialization
 
 Now it's the time to define the conditions and actions we referenced in the script. The aliases used in the script must be associated to corresponding methods with the appropriate signature.
 
-####Conditions
+#### Conditions
 
 Conditions are methods with no arguments that return a `bool`; *e.g.*:
 
@@ -146,7 +146,7 @@ bool ColorNotGreen() {
 
 Remember that `True` and `False` must be included in the dictionary if you intend to use them in the script (they get no special treatment).
 
-####Actions
+#### Actions
 
 Simpler still, actions are methods with no arguments that return nothing.
 
@@ -158,7 +158,7 @@ var actions = new Dictionary<string, Action>() {
 };
 ```
 
-####Setup
+#### Setup
 
 Now that everything is in place, a few magic lines to put everything together.
 
@@ -177,7 +177,7 @@ Finally, we check that the Script object has all that it needs to run:
 script.Validate();
 ```
 
-###Execution
+### Execution
 
 Now the Script object is ready to run:
 
@@ -187,7 +187,7 @@ StartCoroutine(script.GetCurrentEnumerator(OnLine, SelectChoice, OnChoiceSelecte
 
 The `GetCurrentEnumerator` method requires four coroutines to define what happens when the Script object returns either a dialogue line or a menu, or simply reaches its end (not necessarily because of a `return` statement).
 
-####OnLine
+#### OnLine
 This coroutine allows to customize how a dialogue line gets processed in your game:
 
 ```csharp
@@ -203,7 +203,7 @@ The `Script.DialogueLine` class has two public properties:
 - `Tag` (`string`): dialogue attribution tag;
 - `Text` (`string`): line.
 
-####SelectChoice
+#### SelectChoice
 This coroutine is about showing the player the menu and letting her pick one choice. It must return a nullable integer, representing the index of the choice (which may **not** be the same as its index in the list that gets displayed to the player; always return the `Index` property of the Choice object to be sure).
 
 ```csharp
@@ -236,7 +236,7 @@ The `Script.Menu` class has four public properties:
 - `Count` (`int`): number of choices;
 - `TrueCount` (`int`): number of available choices.
 
-####OnChoiceSelected
+#### OnChoiceSelected
 This coroutine allows to define what happens once the player makes her choice.
 
 ```csharp
@@ -254,7 +254,7 @@ The `Script.Choice` class has four public properties:
 - `IsTrue` (`bool`): whether the choice is available or not;
 - `Index` (`int`): index in the menu.
 
-####OnReturn
+#### OnReturn
 This coroutine defines what happens after the iteration over the Script object has ended.
 
 ```csharp
@@ -266,7 +266,7 @@ IEnumerator OnReturn() {
 
 Here we just set the textbox to "*The End*" and then wait a bit and finally we're done.
 
-##Logging and Debugging
+## Logging and Debugging
 
 If the parser is unhappy with your script, you can let it tell you why in detail (hopefully) by setting up its logger so that it outputs to the Unity3D console:
 
