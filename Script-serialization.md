@@ -1,4 +1,4 @@
-###Release 0.9.*-beta
+### Release 0.9.*-beta
 Release 0.9.0-beta introduces one breaking change: now the strings of the script are serialized and stored in a separate CSV file, and therefore to de/serialize everything at once I introduced the 'ToFiles' and 'FromFiles' methods:
 
 ```csharp
@@ -27,7 +27,7 @@ var same_script = Script.FromBinary(fp_script);
 same_script.LoadStrings(fp_strings);
 ```
 
-###Release 0.8.*-beta
+### Release 0.8.*-beta
 
 The Script object can be serialized via the `ToBinary` method, and deserialized back via the `Script.FromBinary` static method.
 
