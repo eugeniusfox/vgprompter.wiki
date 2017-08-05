@@ -108,7 +108,8 @@ public class ScriptManager : MonoBehaviour {
             { "TurnCubeColor", (Action<string>)ChangeCubeColor }
         }
 
-        script.SetDelegates(conditions, actions);
+        script.Conditions = conditions;
+        script.Actions = actions;
         script.Functions = functions;
 
         script.Prime();
